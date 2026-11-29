@@ -173,3 +173,21 @@ python3 tools/two-speed-quant-brain/strategy_blueprints.py
 | Stage-1 Causal LightGBM v2 (`140` trees, lag-1 `recent_dump_82`, trained on Colab L4) | **OOS Brier `0.20690`** vs `0.22013` market baseline (`-0.01323` edge) | paper (walk-forward OOS) |
 
 **Digital Organism & Cloud GPU Pipeline:** This benchmark now connects directly into the **Digital Organism v2 (ATP Engine)** multi-agent architecture (Apple Silicon M6 local MLX `Qwen3.5-9B` LoRA + Nous Research Hermes agents + Google Colab Pro+ NVIDIA L4 / H100 passes). Full system architecture & queued H100 passes: [`grok-go-organism/docs/atp-engine-and-crosscoin-bench.md`](https://github.com/jw83252014-creator/grok-go-organism/blob/main/docs/atp-engine-and-crosscoin-bench.md).
+
+### 8. APEX-6 All-Weather Bioelectric Organism + Whale-Sweep Router & Honest Graveyard (`studies/apex6-all-weather-organism-2026-11-29/`), 15m / 1H Crypto, paper + live-L2 shadow
+*Question: Does a 6-cell priority-ranked all-weather organism governed by bioelectric self-healing auto-sleep (`W=12 < -3.0¢ -> 6H sleep`), Two-Layer Pure-Spot survival exits, and a Whale-Sweep Maker Veto survive strict chronological OOS + `+2¢/sh` slippage torture?*
+
+| Headline | Value | Label |
+|---|---|---|
+| **APEX-6 (6 All-Weather Cells)** Untouched 25% OOS (`2,212` rounds) | **`n = 275` · `65.8% WR` · `+12.75¢/sh` (`+3,507¢`) · `t = +4.76`** | paper (strict C1 maker + 6.95% taker) |
+| **APEX-6 After `+2¢/sh` Extreme Slippage Torture** | **`n = 261` · `65.9% WR` · `+11.01¢/sh` · `t = +4.02`** | paper (`+2¢` torture) |
+| **14-Day 4-Fold Chronological Walk-Forward** | **4/4 unseen folds positive** (`n = 486`, `+4.66¢/sh`, `t = +2.34`) | paper (walk-forward baseline) |
+| **Bioelectric Self-Healing (`W=12 < -3.0¢ -> 6H sleep`)** | `54/100` parameter plateau beat baseline on both `+2¢` `t` and MaxDD (`-36%` to `-50%` DD) | paper (Passes #8–#9) |
+| **Two-Layer Pure-Spot Survival Exit** (`72%` spot-giveback + `90¢` peak / `0bp` shield) | **`+2.53¢/sh` OOS lift over Bell** (`t = +2.62`, `64` rug-pulls saved; `0/300` gamma locks beat it) | paper (Passes #7, #10, #12) |
+| **10,000-Path Block-Bootstrap Monte Carlo (`8%` Fractional Equity, `$50` Floor)** | **`92.4%` winning-week rate** (`88.7%` `+2¢`); vault lockout cut `35.1% -> 7.6%` | simulation (Pass #10) |
+| **Whale-Sweep Maker Veto (Pass #16)** | Makers lost `-16.57¢/sh` in Whale Shocks vs `+4.96¢/sh` quiet; veto lifted OOS `t = +2.06 -> +2.19` | paper (Pass #16) |
+| **APEX-1H All-Weather 1-Hour Sister (`610` full hours)** | Train `61.0% WR (+7.35¢, t=+2.50)` -> OOS **`58.7% WR (+5.48¢, +914¢)`** | paper -> `$0` live-L2 shadow |
+| **Double Agent House-Bot Audit + Sharp-Wallet Tape (`11,376` fills)** | Following House skew lost `-7.86¢` VAL; fading unbacked FOMO skew won `+3.64¢` OOS (`n=421`); copying sharp wallets at 13–17s lag **lost `-0.75¢` to `-6.23¢/sh`** | paper (**red results included**) |
+| **Mid-Trade Optimal Control (Pass #15)** | Blind martingale blew up MaxDD **`+65%`**; mid-trade hedging/partial sells cut OOS `20%–49%` | paper (**red results included**) |
+
+Full 6-cell specification, Pass #6–#16 tables, and the 11-item **Honest Graveyard**: [`studies/apex6-all-weather-organism-2026-11-29/README.md`](studies/apex6-all-weather-organism-2026-11-29/README.md).

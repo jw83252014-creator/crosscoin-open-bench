@@ -1,0 +1,68 @@
+{
+  "schema": "x_quant_harvest_ledger_v1",
+  "source_directive_ts": "1795919835.989189",
+  "estate_harvest_ref": "SOM-DOC-10943",
+  "updated_at": "2026-11-29T03:00:00Z",
+  "governance_rules": {
+    "zero_x_keys_or_posts": true,
+    "zero_live_cash_auto_promotion": true,
+    "default_status": "EXTERNAL_CLAIM",
+    "promotion_gate": "Replicate strictly out-of-sample, chronological 60/40, n>=30 independent trades on local M6 tape with verified next-tick/trade-through fills and venue fees"
+  },
+  "base_rate_note": "Per SOM-DOC-10943 (2026-11-28): 14 graded X quant findings, 5 with falsifiable methodology; majority of X quant content is marketing or unverified survivorship bias.",
+  "items": [
+    {
+      "id": "XQH-001",
+      "handle": "Hunter-3000 archetype (public Polymarket leaderboard / X quant discourse)",
+      "post_link": "UNVERIFIED_EXTERNAL_ARCHETYPE_NO_SINGLE_TWEET",
+      "capability_extracted": "Passive 0%-fee maker placement at wide-spread inflection bands (56-61c, spread >= 4c) + avoiding 1-3c two-sided MM pinning traps and adverse-selected <52c fills",
+      "evidence_grade": "REPLICATED_LOCAL_OOS",
+      "lane": "Algorithms / 1H Binary Maker (XRP & SOL)",
+      "status": "REPLICATED_ON_LOCAL_TAPE",
+      "local_replication": {
+        "tape": "ledger_poly_1h_alts_shadow_racer.jsonl",
+        "xrp_oos": "n=29, WR=79.3%, +20.21c/sh (Wilson LB 61.6% vs 59.1c entry)",
+        "sol_oos": "n=31, WR=74.2%, +16.06c/sh (Wilson LB 56.8% vs 58.1c entry)"
+      }
+    },
+    {
+      "id": "XQH-002",
+      "handle": "X binary spot-lag arb claims (generic Black-Scholes / Student-t digital mispricing)",
+      "post_link": "UNVERIFIED_EXTERNAL_ARCHETYPE",
+      "capability_extracted": "Buying 'cheap' 15m binary contracts where spot-distance Student-t fair value exceeds ask by >= 6-10c",
+      "evidence_grade": "FALSIFIED_LOCAL_OOS",
+      "lane": "Algorithms / 15m Taker Lag",
+      "status": "KILLED_BY_LOCAL_OOS",
+      "local_replication": {
+        "tape": "seven_coin_sync_snapshots.jsonl (n=9019)",
+        "result": "FAILED: strictly causal trailing-vol next-tick OOS n=8, WR=25.0%, -32.10c/sh after Poly taker fee. MMs price flow/skew smarter than naive spot-distance models."
+      }
+    },
+    {
+      "id": "XQH-003",
+      "handle": "X 1c-5c prediction-market lottery / tail-flip hunters",
+      "post_link": "UNVERIFIED_EXTERNAL_ARCHETYPE",
+      "capability_extracted": "Blindly bidding 1-5c distressed 5m/15m crypto contracts hoping for mean-reversion miracle flips",
+      "evidence_grade": "FALSIFIED_LOCAL_SHADOW",
+      "lane": "Algorithms / Tail Reversal",
+      "status": "KILLED_BLIND_SHADOW_ONLY_DOUBLE_PULSE",
+      "local_replication": {
+        "tape": "ledger_poly_phoenix_flip_shadow.jsonl (n=152)",
+        "result": "Blind 1-5c lost 0W-41L (-198c) on 15m and 1W-106L (-377c) on 5m. Only 5m Double-Pulse filter stayed green (1W-5L, +16c, n=6 TOO_SMALL)."
+      }
+    },
+    {
+      "id": "XQH-004",
+      "handle": "Internal Pass #3 Discovery (Cross-venue volatility-ignition + perp CVD alignment)",
+      "post_link": "LOCAL_M6_TAPE_DISCOVERY_alpha_mechanic_miner_v3.py",
+      "capability_extracted": "15m volatility expansion ignition (vr>=1.5, d30_d>=0.02, hl_d>=15, 52-66c, de-clustered 1 coin/window) surviving next-tick ask + Poly taker fee",
+      "evidence_grade": "SHADOW_PENDING_N30",
+      "lane": "Algorithms / 15m Volatility Ignition",
+      "status": "SHADOW_COLLECTING_N30",
+      "local_replication": {
+        "tape": "seven_coin_sync_snapshots.jsonl (n=9019)",
+        "result": "TR n=19 (63.2% WR, +6.42c/sh) -> OOS n=13 (84.6% WR, +26.02c/sh, Wilson LB 57.8% vs 57.2c entry). Collecting forward shadow fills in alpha_round2_shadow_cell.py toward n>=30."
+      }
+    }
+  ]
+}

@@ -6,6 +6,8 @@
 **Compute:** Local Apple M6 Metal GPU (`mlx.core`, `0.0 CU`) + Colab T4 (`23.36s` CNN benchmark)  
 **Dataset:** 2,462 chronological 15-minute crypto binary rounds (`Train N=1,106` · `Val N=553` · `OOS N=553` · `Unseen Fresh Live-L2 N=250`) + `862` live-L2 shadow fills across BTC, ETH, SOL, XRP.
 
+> **ERRATUM (Dec 1, 2026 — Intra-Round Lookahead Audit):** An earlier draft reported `+5.78σ / +5.23σ` for the Pass #26 Shadow Win-Gate. A strict round-by-round chronological audit caught an intra-round lookahead leak: iterating row-by-row over multi-coin JSONL logs let `BTC` (settling at `:15s`) "predict" `ETH/SOL/XRP` (`:18s–:22s`) within the **exact same** 15-minute round. When grouped strictly causally by 15-minute round (`174` live-L2 rounds, `Nov 29 – Dec 1`), the Win-Gate actually **reduced** edge (`+4.55¢/sh, +1.02σ, n=115`) compared to the **unfiltered 5-Cell Squad (`+6.83¢/sh, 52.9%–55.2% WR, +1.82σ, n=174`)**, led by `P5_UNDERDOG_T3` (`+6.38¢/sh, +2.04σ, n=247`), `P6_ANTIBOT_EXHAUST_C1` (`+8.56¢/sh, n=61`), and `STREAK5_C1` (`+8.54¢/sh, 60.9% WR, n=64`). We leave this erratum prominently at the top of Paper #01 in the spirit of open, self-correcting quantitative science.
+
 > **Disclosure:** Proprietary live execution parameters, entry thresholds, and orderbook sizing weights are intentionally redacted. All empirical benchmarks, methodology, and negative results below are reproduced directly from our 4-split anti-overfit harness.
 
 ---

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZERO-TO-SIGMA (0Σ) · Open Quantitative Microstructure Desk</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #060911; color: #f8fafc;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, sans-serif;
+    line-height: 1.55; overflow-x: hidden;
+  }
+  .bg-glow {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(circle at 50% 18%, rgba(255, 106, 0, 0.14), transparent 44%),
+      radial-gradient(circle at 82% 72%, rgba(16, 185, 129, 0.08), transparent 42%);
+  }
+  .wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 28px 22px 84px 22px; }
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 20px; border-bottom: 1px solid rgba(148,163,184,0.14);
+  }
+  .logo { display: flex; align-items: center; gap: 12px; font-weight: 900; font-size: 18px; letter-spacing: 1px; }
+  .logo-mark {
+    width: 38px; height: 38px; border-radius: 11px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255,106,0,0.12); border: 1.5px solid #ff6a00;
+    color: #ff7a1a; font-size: 18px; font-weight: 900;
+    box-shadow: 0 0 18px rgba(255,106,0,0.45);
+  }
+  .nav-links { display: flex; gap: 18px; align-items: center; }
+  .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 700; }
+  .nav-links a:hover { color: #ff7a1a; }
+
+  .hero { text-align: center; padding: 68px 10px 56px 10px; }
+  .hero-emblem {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 108px; height: 108px; border-radius: 50%; margin-bottom: 24px;
+    background: radial-gradient(circle, rgba(255,106,0,0.22), rgba(6,9,17,0.92) 70%);
+    border: 2px solid #ff6a00;
+    box-shadow: 0 0 42px rgba(255,106,0,0.55), inset 0 0 22px rgba(255,106,0,0.28);
+    font-size: 46px; font-weight: 900; color: #ff8533;
+    text-shadow: 0 0 22px rgba(255,106,0,0.9);
+    animation: pulse 2.8s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.045); } }
+  .kicker { font-size: 12px; font-weight: 800; letter-spacing: 2.4px; color: #fb923c; text-transform: uppercase; margin-bottom: 12px; }
+  h1 { font-size: clamp(36px, 6vw, 62px); font-weight: 900; letter-spacing: -1.6px; line-height: 1.06; }
+  h1 span { color: #ff7a1a; }
+  .hero p { max-width: 680px; margin: 18px auto 0 auto; font-size: 18px; color: #94a3b8; }
+  .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+  .btn {
+    display: inline-block; padding: 13px 22px; border-radius: 12px;
+    font-size: 14px; font-weight: 800; text-decoration: none; transition: transform 0.15s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: linear-gradient(135deg, #ff6a00, #ea580c); color: #fff; box-shadow: 0 0 24px rgba(255,106,0,0.45); }
+  .btn-ghost { background: rgba(15,23,42,0.8); color: #e2e8f0; border: 1px solid rgba(148,163,184,0.25); }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px; margin: 18px 0 54px 0;
+  }
+  .stat {
+    background: rgba(15,23,42,0.68); border: 1px solid rgba(148,163,184,0.16);
+    border-radius: 16px; padding: 18px 20px;
+  }
+  .stat-k { font-size: 11px; font-weight: 800; color: #94a3b8; letter-spacing: 1px; text-transform: uppercase; }
+  .stat-v { font-size: 28px; font-weight: 900; margin-top: 6px; color: #f8fafc; }
+  .stat-v.orange { color: #fb923c; }
+  .stat-v.green { color: #34d399; }
+  .stat-d { font-size: 13px; color: #64748b; margin-top: 4px; }
+
+  h2 { font-size: 24px; font-weight: 900; letter-spacing: -0.5px; margin: 44px 0 16px 0; display: flex; align-items: center; gap: 10px; }
+  h2::before { content: ""; width: 8px; height: 22px; border-radius: 4px; background: #ff6a00; box-shadow: 0 0 12px #ff6a00; }
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  .card {
+    background: rgba(15,23,42,0.65); border: 1px solid rgba(148,163,184,0.16);
+    border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .card:hover { border-color: rgba(255,106,0,0.45); }
+  .tag { display: inline-block; width: fit-content; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: rgba(255,106,0,0.14); color: #fb923c; border: 1px solid rgba(255,106,0,0.35); }
+  .card h3 { font-size: 18px; font-weight: 800; color: #f8fafc; }
+  .card p { font-size: 14px; color: #94a3b8; }
+  .card a { margin-top: auto; padding-top: 8px; color: #38bdf8; font-size: 13px; font-weight: 800; text-decoration: none; }
+  .card a:hover { text-decoration: underline; }
+
+  footer {
+    margin-top: 68px; padding-top: 24px; border-top: 1px solid rgba(148,163,184,0.14);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    font-size: 13px; color: #64748b;
+  }
+  footer a { color: #fb923c; text-decoration: none; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="wrap">
+  <nav>
+    <div class="logo"><div class="logo-mark">0Σ</div> ZERO-TO-SIGMA</div>
+    <div class="nav-links">
+      <a href="#studies">Studies</a>
+      <a href="#system">System</a>
+      <a href="#glossary">Quant Glossary</a>
+      <a href="https://github.com/jw83252014-creator/crosscoin-open-bench" target="_blank">GitHub ↗</a>
+      <a href="https://x.com/JeffWhiting8338" target="_blank">@JeffWhiting8338 ↗</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-emblem">0Σ</div>
+    <div class="kicker">Open Quantitative Microstructure Lab · Apple M6 Local GPU</div>
+    <h1>From zero-edge noise to <span>5-Sigma</span> execution.</h1>
+    <p>
+      Open-source empirical research on 15-minute crypto prediction markets (Polymarket US &amp; Kalshi) — real L2 fill-decay, regime persistence, payoff convexity, and zero-fluff anti-overfit receipts.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/jw83252014-creator/crosscoin-open-bench" target="_blank">Explore Open-Bench Repo ↗</a>
+      <a class="btn btn-ghost" href="https://x.com/JeffWhiting8338" target="_blank">Follow Live Build on X</a>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <div class="stat-k">Pass #26 Win-Gate Edge</div>
+      <div class="stat-v green">+5.23σ</div>
+      <div class="stat-d">+12.44¢/sh (57.7% WR) after shadow WIN vs -1.78¢ after LOSS</div>
+    </div>
+    <div class="stat">
+      <div class="stat-k">4-Split Anti-Overfit Rule</div>
+      <div class="stat-v orange">2,462 Rounds</div>
+      <div class="stat-d">Train + Val + OOS + unseen Fresh live-L2 tape</div>
+    </div>
+    <div class="stat">
+      <div class="stat-k">Deep CNN vs Physics</div>
+      <div class="stat-v">-4¢ to -11¢</div>
+      <div class="stat-d">5-seed PyTorch 1D CNN lost on every split; simple physics won</div>
+    </div>
+    <div class="stat">
+      <div class="stat-k">Local M6 GPU Compute</div>
+      <div class="stat-v">0.0 CU</div>
+      <div class="stat-d">46,904 genomes &amp; 500k Monte Carlo paths in 1–4s locally</div>
+    </div>
+  </section>
+
+  <h2 id="studies">Published Microstructure Studies</h2>
+  <section class="grid3">
+    <div class="card">
+      <span class="tag">STUDY #9 · FEATURED</span>
+      <h3>Regime Clustering (+5.78σ) &amp; Deep CNN Audit</h3>
+      <p>Proof that live-L2 shadow fills cluster strongly in time — plus a 5-seed Deep Temporal CNN audit across 660k+ ticks showing why black-box DL fails on 15m binaries.</p>
+      <a href="https://github.com/jw83252014-creator/crosscoin-open-bench/tree/main/studies/regime-clustering-deep-cnn-audit-2026-12-01" target="_blank">Read Study #9 on GitHub →</a>
+    </div>
+    <div class="card">
+      <span class="tag">OPEN BENCHMARK</span>
+      <h3>L2 Fill-Decay &amp; Payoff Asymmetry</h3>
+      <p>Why 76% win-rate scalps still lose money (-8.67¢/sh) while 51% win-rate convex underdogs compound — with real 150–300ms orderbook fill survival models.</p>
+      <a href="https://github.com/jw83252014-creator/crosscoin-open-bench" target="_blank">Browse All Studies →</a>
+    </div>
+    <div class="card">
+      <span class="tag">LIVE INFRASTRUCTURE</span>
+      <h3>Master Σ Dial &amp; 5-Cell Orthogonal Squad</h3>
+      <p>5 uncorrelated specialist blades gated by a $0 live-L2 shadow twin and a 3-tier Master Sigma Dial (Σ 5.2 Sniper · Σ 4.0 Balanced · Σ 2.5 Open).</p>
+      <a href="https://x.com/JeffWhiting8338/status/2127928365705273489" target="_blank">View Pocket Control Room on X →</a>
+    </div>
+  </section>
+
+  <h2 id="system">How Zero-to-Sigma Works</h2>
+  <section class="grid3">
+    <div class="card">
+      <h3>1. Bioelectric Sensor Bus</h3>
+      <p>Ingests 1-second Binance &amp; Hyperliquid spot/perp flow, Polymarket US L2 orderbook walls, Kaufman Efficiency Ratio (ER60), realized vol, and live shadow fill heat.</p>
+    </div>
+    <div class="card">
+      <h3>2. $0 Shadow Twin Gate</h3>
+      <p>Every live blade has a zero-cash shadow twin running 24/7. When a regime flips to chop, the shadow twin absorbs the losses at $0 real cash while live capital sits safely on the sidelines.</p>
+    </div>
+    <div class="card">
+      <h3>3. Honest Kill Discipline</h3>
+      <p>Every idea — whether from human intuition, Gemini, or Grok — must survive 4 chronological splits (Train, Val, OOS, Fresh). Most ideas get killed before touching a single dollar.</p>
+    </div>
+  </section>
+
+  <h2 id="glossary">Plain-English Quant Glossary</h2>
+  <section class="grid3">
+    <div class="card">
+      <h3>Dynamic Optimal Control</h3>
+      <p>Continuously adjusting bet size and entry thresholds as market weather changes — pairing Fractional Kelly conviction buckets with a live Σ (Sigma) regime dial.</p>
+    </div>
+    <div class="card">
+      <h3>Adverse Selection</h3>
+      <p>The hidden tax on passive limit orders: you get filled most easily right before price crashes against you. Why raw paper backtests lie without real L2 queue modeling.</p>
+    </div>
+    <div class="card">
+      <h3>Payoff Convexity</h3>
+      <p>Risking $1 to make $2–$4 on mispriced underdogs instead of risking $4 to make $1 on crowded favorites. EV = (WR × Avg Win) − (LR × Avg Loss).</p>
+    </div>
+  </section>
+
+  <footer>
+    <div>© 2026 <strong>ZERO-TO-SIGMA (0Σ)</strong> · Built by Jeff Whiting &amp; Morpho on 1 Apple M6 Mac mini.</div>
+    <div><a href="https://github.com/jw83252014-creator/crosscoin-open-bench" target="_blank">GitHub</a> · <a href="https://x.com/JeffWhiting8338" target="_blank">X (@JeffWhiting8338)</a></div>
+  </footer>
+</div>
+</body>
+</html>

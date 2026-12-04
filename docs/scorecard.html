@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zero-to-Sigma (0Σ) · Public Live-L2 Shadow Arena Scorecard</title>
+<meta name="description" content="Live-L2 causal shadow scorecard for Zero-to-Sigma (0Σ) prediction-market strategies — pure cents/share, win rates, regime splits, and killed hypotheses.">
+<style>
+  :root {
+    --bg: #050811;
+    --panel: rgba(15, 23, 42, 0.78);
+    --border: rgba(148, 163, 184, 0.18);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --green: #34d399;
+    --red: #f87171;
+    --amber: #fbbf24;
+    --cyan: #38bdf8;
+    --orange: #fb923c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at 18% 0%, rgba(251, 146, 60, 0.11), transparent 42%),
+                radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.10), transparent 40%),
+                var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    padding: 28px 16px 64px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 24px;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand img { width: 52px; height: 52px; border-radius: 14px; border: 1px solid rgba(251,146,60,0.4); }
+  .brand h1 { font-size: 24px; font-weight: 900; letter-spacing: -0.4px; }
+  .brand p { font-size: 13px; color: var(--muted); }
+  .badge-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    font-size: 11px; font-weight: 800; letter-spacing: 0.4px;
+    padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border);
+    background: rgba(15,23,42,0.85); color: #cbd5e1;
+  }
+  .pill.live { border-color: rgba(52,211,153,0.45); color: var(--green); background: rgba(6,78,59,0.35); }
+  .hero-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 26px;
+  }
+  .kpi {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 16px;
+  }
+  .kpi .lbl { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.7px; }
+  .kpi .val { font-size: 28px; font-weight: 900; margin-top: 4px; font-family: "SF Mono", Menlo, monospace; }
+  .kpi .sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .pos { color: var(--green); }
+  .neg { color: var(--red); }
+  .warn { color: var(--amber); }
+  .cyan { color: var(--cyan); }
+
+  section { margin-bottom: 26px; }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; gap: 12px; flex-wrap: wrap; }
+  .sec-head h2 { font-size: 16px; font-weight: 900; letter-spacing: 0.2px; }
+  .sec-head span { font-size: 12px; color: var(--muted); font-family: "SF Mono", Menlo, monospace; }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 18px; overflow-x: auto;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px;
+    color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--border);
+  }
+  td { padding: 11px 10px; border-bottom: 1px solid rgba(148,163,184,0.10); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  .mono { font-family: "SF Mono", Menlo, monospace; font-weight: 700; }
+  .tag {
+    display: inline-block; font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 6px; letter-spacing: 0.4px;
+  }
+  .tag.pass { background: rgba(6,78,59,0.65); color: var(--green); border: 1px solid rgba(52,211,153,0.4); }
+  .tag.kill { background: rgba(69,10,10,0.7); color: var(--red); border: 1px solid rgba(248,113,113,0.4); }
+  .tag.bench { background: rgba(69,26,3,0.7); color: var(--amber); border: 1px solid rgba(251,191,36,0.4); }
+
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+  .finding {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 16px;
+  }
+  .finding h3 { font-size: 14px; font-weight: 900; margin-bottom: 6px; color: #f8fafc; }
+  .finding p { font-size: 13px; color: #cbd5e1; }
+  .finding .stat { font-family: "SF Mono", Menlo, monospace; font-size: 12px; margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(2,6,23,0.65); border: 1px solid rgba(148,163,184,0.14); }
+
+  footer {
+    margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    font-size: 12px; color: var(--muted);
+  }
+  a { color: var(--cyan); text-decoration: none; font-weight: 700; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <img src="zts_emblem.png" alt="Zero-to-Sigma Emblem">
+      <div>
+        <h1>Zero-to-Sigma (0Σ) · Live Shadow Scorecard</h1>
+        <p>Read-only causal L2 shadow benchmarks — pure ¢/share, win rates, regime splits &amp; killed hypotheses.</p>
+      </div>
+    </div>
+    <div class="badge-row">
+      <span class="pill live">● LIVE-L2 CAUSAL SHADOW</span>
+      <span class="pill">UPDATED 2026-12-04 15:10 ET</span>
+      <span class="pill">$0 HARDWARE · 1 MAC MINI</span>
+    </div>
+  </header>
+
+  <div class="hero-strip">
+    <div class="kpi">
+      <div class="lbl">1-Hour Penny-Bell (Dec 4 ET)</div>
+      <div class="val pos">80.6% WR</div>
+      <div class="sub">25W–6L · +809.0¢ (+26.10¢/sh)</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">5m Wick Reversal (US Hours)</div>
+      <div class="val pos">+4.56¢/sh</div>
+      <div class="sub">126W–261L @ 28¢ · +1,764¢ (n=387)</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">1L Sit-Out Clustering Lift</div>
+      <div class="val cyan">51.1% vs 19.8%</div>
+      <div class="sub">WR after Win (+23.1¢) vs after Loss (-8.2¢)</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Green-Trap Crash Asymmetry</div>
+      <div class="val pos">+3.45¢/sh</div>
+      <div class="sub">NO @ 22¢ (+1,342¢) vs YES (-10¢)</div>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-head">
+      <h2>1. 1-Hour Passive Maker Hold-to-Bell Squad (Dec 4 ET)</h2>
+      <span>0%-fee maker · Big-3 consensus · Hold to $1.00 bell</span>
+    </div>
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>Strategy Arm</th><th>Record (Dec 4 ET)</th><th>Win Rate</th><th>Avg Edge / Share</th><th>Total (1-sh)</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>SOL_1H_PENNY_BELL</strong></td>
+            <td class="mono">9W – 1L (n=10)</td>
+            <td class="mono pos">90.0%</td>
+            <td class="mono pos">+34.30¢/sh</td>
+            <td class="mono pos">+343.0¢</td>
+            <td><span class="tag pass">ACTIVE</span></td>
+          </tr>
+          <tr>
+            <td><strong>ETH_1H_PENNY_BELL</strong></td>
+            <td class="mono">10W – 2L (n=12)</td>
+            <td class="mono pos">83.3%</td>
+            <td class="mono pos">+28.75¢/sh</td>
+            <td class="mono pos">+345.0¢</td>
+            <td><span class="tag pass">ACTIVE</span></td>
+          </tr>
+          <tr>
+            <td><strong>XRP_1H_PENNY_BELL</strong></td>
+            <td class="mono">6W – 3L (n=9)</td>
+            <td class="mono pos">66.7%</td>
+            <td class="mono pos">+13.44¢/sh</td>
+            <td class="mono pos">+121.0¢</td>
+            <td><span class="tag pass">ACTIVE</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>2. Key Microstructure Discoveries (Dec 3–4 Local M6 Research)</h2>
+      <span>Strict causal L2 replay · 0.0 cloud tokens</span>
+    </div>
+    <div class="grid2">
+      <div class="finding">
+        <h3>Session Chasm on 5m Wick Reversals (+7.90¢/sh Split)</h3>
+        <p>US equities/ETF order flow creates violent two-way stop hunts that reward 28¢ underdog snapbacks; overnight thin Asia drift bleeds them.</p>
+        <div class="stat">
+          US (8 AM–5 PM ET): <span class="pos">126W–261L (32.6% WR, +1,764¢, +4.56¢/sh)</span><br>
+          Overnight (5 PM–8 AM ET): <span class="neg">91W–278L (24.7% WR, -1,232¢, -3.34¢/sh)</span>
+        </div>
+      </div>
+      <div class="finding">
+        <h3>1-Loss Sit-Out Clustering (n=775 Live-L2 Trades)</h3>
+        <p>5m reversal wins and losses cluster heavily in regimes. Sitting out after 1 loss until shadow prints 1 win avoids cold-streak bleed.</p>
+        <div class="stat">
+          After a WIN: <span class="pos">51.1% WR (+23.1¢/sh)</span><br>
+          After 1 LOSS: <span class="neg">19.8% WR (-8.2¢/sh)</span> · After 2L: <span class="neg">18.1% WR</span>
+        </div>
+      </div>
+      <div class="finding">
+        <h3>Crash-Day Green-Trap Asymmetry (BTC &lt; $50K)</h3>
+        <p>On red waterfall days (-10.9% off high), buying only cheap NO (~22¢) on &ge;15bp green dead-cat bounces crushes symmetric dip-buying.</p>
+        <div class="stat">
+          GREEN_TRAP_SHORT (NO @ 22¢): <span class="pos">99W–290L (+1,342¢, +3.45¢/sh)</span><br>
+          RED_BOUNCE_LONG (YES @ 22¢): <span class="neg">100W–355L (-10¢, -0.02¢/sh)</span>
+        </div>
+      </div>
+      <div class="finding">
+        <h3>Asymmetric Profit-Lock vs. Capped Scalping</h3>
+        <p>Capping winners at +14¢ against -40¢ full losses requires &gt;72% WR to break even. Letting winners run to 90¢ Hard TP / 65¢(-15¢) Giveback flips expectancy positive.</p>
+        <div class="stat">
+          1H Hold-to-Bell: <span class="pos">+809¢ today</span> vs. 1H Early 72¢ TP: <span class="neg">-383¢</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>3. Public Kill &amp; Bench Register (We Print Our Losers Too)</h2>
+      <span>Zero cherry-picking · Only OOS survivors run live</span>
+    </div>
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>Hypothesis / Arm</th><th>Sample</th><th>Measured Edge</th><th>Verdict &amp; Lesson</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Dead-Cat Bounce Salvage (Pass #33)</strong></td>
+            <td class="mono">n=1,286</td>
+            <td class="mono neg">-4.16¢ to -6.26¢/sh (-3.88σ)</td>
+            <td><span class="tag kill">KILLED</span> Exiting &le;18¢ losers on 24–32¢ bounces destroys convexity.</td>
+          </tr>
+          <tr>
+            <td><strong>SHOGUN_15M_TP14 Capped Scalper</strong></td>
+            <td class="mono">n=292</td>
+            <td class="mono neg">-3.09¢/sh (-901¢)</td>
+            <td><span class="tag bench">BENCHED</span> 63.4% WR still loses when winners are capped at +14¢.</td>
+          </tr>
+          <tr>
+            <td><strong>T0_P5_UNDERDOG (15m Lottery)</strong></td>
+            <td class="mono">n=677</td>
+            <td class="mono neg">-2.95¢/sh (40.9% WR)</td>
+            <td><span class="tag bench">BENCHED</span> Replaced by 5m 1L-gated Wick Reversal &amp; 1H Penny-Bells.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <div>Zero-to-Sigma (0Σ) · Built by Jeff Whiting (<a href="https://x.com/JeffWhiting8338" target="_blank" rel="noopener">@JeffWhiting8338</a>) &amp; Morpho · Read-only shadow research, not financial advice.</div>
+    <div>
+      <a href="index.html">← Hub</a> &nbsp;·&nbsp;
+      <a href="ZTS_Working_Paper_01.pdf">Working Paper #01 (PDF)</a> &nbsp;·&nbsp;
+      <a href="https://github.com/jw83252014-creator/crosscoin-open-bench" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
